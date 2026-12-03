@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LED-экран 2000×1500</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: праздничная, спокойная витрина готового ролика
+   IDEA: золотая рамка-экран, как сам LED-экран на стене
+   PICTURE: видео 4:3 на всю ширину
+   COLOUR and TYPE: глубокая бирюза, золото; Cormorant + Inter
+   LAYOUT: заголовок, видео, короткие параметры */
+:root{color-scheme:light dark;--bg:light-dark(#0b5b5a,#062f2f);--ink:#f6ecd6;--gold:#d9b66c;--mut:light-dark(#cfe5e1,#a9c7c3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#127a77 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(4vw,14px);max-width:1240px;margin:0 auto}
+h1{font:600 clamp(32px,5vw,50px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 6px;color:var(--gold);text-wrap:balance}
+p{margin:0;color:var(--mut)}
+.screen{margin-top:22px;padding:clamp(6px,1vw,12px);border-radius:14px;background:linear-gradient(145deg,#f3dc9e,#a67c34 45%,#f0d38c 70%,#8d6526);box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+video{display:block;width:100%;aspect-ratio:4/3;border-radius:8px;background:#0d9e9b}
+dl{display:flex;flex-wrap:wrap;gap:10px 28px;margin:20px 0 0}
+dt{font-size:13px;color:var(--mut)}dd{margin:0;font-weight:500;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){video{animation:none}}
+</style></head><body>
+<main class="band">
+<h1>Новогодний ролик для LED-экрана</h1>
+<p>Логотип с праздничными эффектами. Чтобы скачать файл, нажми ⋮ на плеере или правой кнопкой по видео → «Сохранить видео».</p>
+<div class="screen"><video src="led_2000x1500.mp4" controls autoplay muted loop playsinline></video></div>
+<dl><div><dt>Размер</dt><dd>2000 × 1500 px</dd></div><div><dt>Длительность</dt><dd>27 сек, зацикливается</dd></div><div><dt>Формат</dt><dd>MP4 (H.264), 30 к/с</dd></div><div><dt>Эффекты</dt><dd>ёлки-гирлянды, шары, снежинки, блёстки</dd></div></dl>
+</main>
+</body></html>
