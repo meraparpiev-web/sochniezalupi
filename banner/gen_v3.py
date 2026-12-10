@@ -83,20 +83,43 @@ def ikat_band(y0, hgt, cid, cols=5, edge=6):
     return "\n".join(out)
 
 
-def icon(kind, cx, cy, col):
-    """Линейные иконки 64x64 вокруг центра."""
-    sw = 3.2
-    g = f'<g transform="translate({cx-32},{cy-32})" fill="none" stroke="{col}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">'
-    if kind == "hotel":
-        g += ('<path d="M12,58 V14 H44 V58"/><path d="M44,30 H54 V58"/><path d="M6,58 H58"/>'
-              '<path d="M20,22h4M32,22h4M20,32h4M32,32h4M20,42h4M32,42h4"/><path d="M25,58 V50 H31 V58"/>')
-    elif kind == "supply":
-        g += ('<path d="M10,22 L32,12 L54,22 V44 L32,54 L10,44 Z"/><path d="M10,22 L32,32 L54,22"/>'
-              '<path d="M32,32 V54"/><path d="M21,17 L43,27 V35"/>')
-    else:
-        g += ('<path d="M4,24 L32,12 L60,24 L32,36 Z"/><path d="M16,30 V44 C16,50 48,50 48,44 V30"/>'
-              '<path d="M60,24 V40"/>')
-    return g + '</g>'
+SUZANI = {  # лепестки, сердцевина, контур/шов, внешнее кольцо
+    "hotel":  (RED, OCHRE, INK, TURQ, 8),
+    "supply": (TURQ, RED, INK, OCHRE, 6),
+    "edu":    ("#3b3f96", OCHRE, RED, RED, 10),
+}
+
+
+def suzani(kind, cx, cy, r):
+    """Вышитая розетка сюзане: атласные стежки в лепестках, тамбурный шов по контуру,
+    узелки-«бусинки» по кругу. Лёгкая неровность — как у ручной вышивки."""
+    petal, core, seam, ring, n = SUZANI[kind]
+    o = [f'<g filter="url(#handmade)">',
+         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{CREAM}"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#linen)" opacity=".5"/>',
+         # внешнее кольцо тамбурным швом
+         f'<circle cx="{cx}" cy="{cy}" r="{r*0.88:.1f}" fill="none" stroke="{ring}" stroke-width="{r*0.07:.1f}" '
+         f'stroke-dasharray="{r*0.06:.1f} {r*0.05:.1f}" stroke-linecap="round"/>']
+    # лепестки-капли
+    r0, r1, wdt = r*0.22, r*0.74, r*0.24
+    for i in range(n):
+        a = 360 / n * i
+        d = (f"M{cx},{cy-r0:.1f} C{cx+wdt:.1f},{cy-r0-wdt*0.6:.1f} {cx+wdt*0.9:.1f},{cy-r1+wdt*0.5:.1f} {cx},{cy-r1:.1f} "
+             f"C{cx-wdt*0.9:.1f},{cy-r1+wdt*0.5:.1f} {cx-wdt:.1f},{cy-r0-wdt*0.6:.1f} {cx},{cy-r0:.1f} Z")
+        rot = f'transform="rotate({a:.1f} {cx} {cy})"'
+        o.append(f'<path d="{d}" {rot} fill="{petal}"/>')
+        o.append(f'<path d="{d}" {rot} fill="url(#satin)" opacity=".35"/>')
+        o.append(f'<path d="{d}" {rot} fill="none" stroke="{seam}" stroke-width="{r*0.035:.2f}" '
+                 f'stroke-dasharray="{r*0.05:.1f} {r*0.035:.1f}" stroke-linecap="round"/>')
+        # узелок между лепестками
+        b_ = math.radians(a + 180 / n - 90)
+        o.append(f'<circle cx="{cx + r*0.62*math.cos(b_):.1f}" cy="{cy + r*0.62*math.sin(b_):.1f}" r="{r*0.05:.1f}" fill="{seam}"/>')
+    # сердцевина
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{r*0.24:.1f}" fill="{core}"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{r*0.24:.1f}" fill="url(#satin)" opacity=".3"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{r*0.11:.1f}" fill="{seam}"/>')
+    o.append('</g>')
+    return "\n".join(o)
 
 
 def tg_icon(cx, cy, r, col, knock):
@@ -122,7 +145,17 @@ def build():
             '<filter id="bleed" x="-5%" y="-10%" width="110%" height="120%">'
             '<feTurbulence type="fractalNoise" baseFrequency="0.22 0.012" numOctaves="2" seed="7" result="n"/>'
             '<feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="A" yChannelSelector="G"/></filter>'
-            '<pattern id="threads" width="4" height="10" patternUnits="userSpaceOnUse"><rect width="1.4" height="10" fill="#000"/></pattern>')
+            '<pattern id="threads" width="4" height="10" patternUnits="userSpaceOnUse"><rect width="1.4" height="10" fill="#000"/></pattern>'
+            # атласный стежок: частые светлые/тёмные нити под углом
+            '<pattern id="satin" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">'
+            '<rect width="1" height="2.4" fill="#fff"/><rect x="1.4" width=".6" height="2.4" fill="#000" opacity=".5"/></pattern>'
+            # льняная основа
+            '<pattern id="linen" width="3" height="3" patternUnits="userSpaceOnUse">'
+            '<rect width="3" height=".7" fill="#c9b994"/><rect width=".7" height="3" fill="#c9b994"/></pattern>'
+            # неровность ручной работы
+            '<filter id="handmade" x="-10%" y="-10%" width="120%" height="120%">'
+            '<feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="11" result="n"/>'
+            '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>')
     b = [f'<defs>{defs}</defs>',
          f'<rect width="{W}" height="{H}" fill="url(#bg)"/>',
          f'<rect width="{W}" height="{BAND_Y}" fill="url(#kh)" mask="url(#fade)"/>',
@@ -139,8 +172,7 @@ def build():
     colw = (W - 2*M) / 3
     for i, (kind, uz, ru, en) in enumerate(UNITES):
         x = M + i*colw
-        b.append(f'<circle cx="{x+38}" cy="{1045}" r="38" fill="#34368a"/>')
-        b.append(icon(kind, x + 38, 1045, OCHRE))
+        b.append(suzani(kind, x + 44, 1040, 44))
         b.append(t(x, 1122, uz, 21, 700, "#ffffff"))
         b.append(t(x, 1150, ru, 19, 400, "#d3d5ee"))
         b.append(t(x, 1175, en, 19, 400, "#8e92c6"))
