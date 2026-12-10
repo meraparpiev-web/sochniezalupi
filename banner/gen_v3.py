@@ -198,7 +198,105 @@ def pomegranate(cx, cy, r):
             f'transform="rotate(-40 {cx-r*0.38:.1f} {cy-r*0.28:.1f})" fill="#fff" opacity=".45"/></g>')
 
 
-def build():
+def suzani_big(cx, cy, R):
+    """Крупная вышитая сюзане: кайма с листиками, большие лепестки, розетка в центре."""
+    sw = R * 0.012
+    seam = lambda: f'stroke="{INK}" stroke-width="{sw:.1f}" stroke-dasharray="{R*0.018:.1f} {R*0.012:.1f}" stroke-linecap="round"'
+    o = [f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="#000" opacity=".25" transform="translate(-6 10)"/>',
+         '<g filter="url(#handmade)">',
+         f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="{CREAM}"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#linen)" opacity=".55"/>',
+         # кайма
+         f'<circle cx="{cx}" cy="{cy}" r="{R*0.915:.1f}" fill="none" stroke="{RED}" stroke-width="{R*0.1:.1f}"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{R*0.915:.1f}" fill="none" stroke="url(#satin)" stroke-width="{R*0.1:.1f}" opacity=".35"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{R*0.97:.1f}" fill="none" {seam()}/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{R*0.86:.1f}" fill="none" {seam()}/>']
+    for i in range(36):
+        o.append(drop(cx, cy, R*0.88, R*0.95, R*0.022, i*10 + 5, CREAM, INK, sw*0.6))
+    # большие лепестки
+    for i in range(10):
+        a = i * 36
+        col = TURQ if i % 2 else OCHRE
+        o.append(drop(cx, cy, R*0.44, R*0.82, R*0.15, a, col))
+        o.append(drop(cx, cy, R*0.44, R*0.82, R*0.15, a, "url(#satin)").replace('fill="url(#satin)"', 'fill="url(#satin)" opacity=".35"'))
+        o.append(drop(cx, cy, R*0.44, R*0.82, R*0.15, a, "none", INK, sw).replace('stroke-width', f'stroke-dasharray="{R*0.018:.1f} {R*0.012:.1f}" stroke-width'))
+        o.append(drop(cx, cy, R*0.52, R*0.70, R*0.06, a, RED))
+        # стебелёк с листиками между лепестками
+        o.append(drop(cx, cy, R*0.50, R*0.80, R*0.012, a + 18, INK))
+        o.append(drop(cx, cy, R*0.66, R*0.78, R*0.035, a + 14, "#3b3f96"))
+        o.append(drop(cx, cy, R*0.60, R*0.72, R*0.035, a + 22, "#3b3f96"))
+    # центральная розетка
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R*0.40:.1f}" fill="{RED}"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R*0.40:.1f}" fill="url(#satin)" opacity=".35"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R*0.40:.1f}" fill="none" {seam()}/>')
+    for i in range(8):
+        o.append(drop(cx, cy, R*0.10, R*0.36, R*0.09, i*45, "#3b3f96", INK, sw*0.8))
+        o.append(drop(cx, cy, R*0.10, R*0.36, R*0.09, i*45, "url(#satin)").replace('fill="url(#satin)"', 'fill="url(#satin)" opacity=".35"'))
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R*0.11:.1f}" fill="{OCHRE}"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R*0.045:.1f}" fill="{INK}"/>')
+    o.append('</g>')
+    return "\n".join(o)
+
+
+def skyline(base, fill="#35378a", deep="#2a2c6d"):
+    """Силуэт тон в тон: Калта-Минор (Хива), Регистан (Самарканд), Гур-Эмир, минарет Калян (Бухара)."""
+    o = [f'<g fill="{fill}">']
+    def minaret(x, h, wb, wt, lantern=True):
+        top = base - h
+        o.append(f'<path d="M{x-wb/2},{base} L{x-wt/2},{top} L{x+wt/2},{top} L{x+wb/2},{base} Z"/>')
+        if lantern:
+            o.append(f'<rect x="{x-wt*0.75:.1f}" y="{top-wt*0.9:.1f}" width="{wt*1.5:.1f}" height="{wt*0.9:.1f}"/>')
+            o.append(f'<rect x="{x-wt*0.85:.1f}" y="{top-wt*0.15:.1f}" width="{wt*1.7:.1f}" height="{wt*0.22:.1f}"/>')
+            o.append(f'<path d="M{x-wt*0.6:.1f},{top-wt*0.9:.1f} Q{x:.1f},{top-wt*1.9:.1f} {x+wt*0.6:.1f},{top-wt*0.9:.1f} Z"/>')
+            for k in (-1, 0, 1):
+                ax = x + k*wt*0.42
+                o.append(f'<path d="M{ax-wt*0.12:.1f},{top-wt*0.2:.1f} V{top-wt*0.55:.1f} Q{ax:.1f},{top-wt*0.8:.1f} {ax+wt*0.12:.1f},{top-wt*0.55:.1f} V{top-wt*0.2:.1f} Z" fill="{deep}"/>')
+        # пояса кладки
+        for k in range(1, 4):
+            y = base - h*k/4
+            ww = wb + (wt-wb)*k/4
+            o.append(f'<rect x="{x-ww/2:.1f}" y="{y-2:.1f}" width="{ww:.1f}" height="4" fill="{deep}"/>')
+    def dome(x, top_drum, dw, dh, ribs=True):
+        y0 = top_drum
+        o.append(f'<path d="M{x-dw/2:.1f},{y0} C{x-dw*0.62:.1f},{y0-dh*0.6:.1f} {x-dw*0.2:.1f},{y0-dh*0.95:.1f} {x},{y0-dh} '
+                 f'C{x+dw*0.2:.1f},{y0-dh*0.95:.1f} {x+dw*0.62:.1f},{y0-dh*0.6:.1f} {x+dw/2:.1f},{y0} Z"/>')
+        o.append(f'<rect x="{x-1.5:.1f}" y="{y0-dh-22:.1f}" width="3" height="24"/>')
+        o.append(f'<circle cx="{x}" cy="{y0-dh-12:.1f}" r="4"/>')
+        if ribs:
+            for k in (-0.3, -0.12, 0.12, 0.3):
+                o.append(f'<path d="M{x+dw*k:.1f},{y0} Q{x+dw*k*1.25:.1f},{y0-dh*0.55:.1f} {x},{y0-dh} " fill="none" stroke="{deep}" stroke-width="2.5"/>')
+    def portal(x, w, h, nw, nh):
+        top = base - h
+        o.append(f'<rect x="{x-w/2}" y="{top}" width="{w}" height="{h}"/>')
+        ny = base - nh
+        o.append(f'<path d="M{x-nw/2},{base} V{ny+nw*0.45:.1f} Q{x-nw/2},{ny:.1f} {x},{ny-nw*0.18:.1f} Q{x+nw/2},{ny:.1f} {x+nw/2},{ny+nw*0.45:.1f} V{base} Z" fill="{deep}"/>')
+        o.append(f'<rect x="{x-w/2+8}" y="{top+8}" width="{w-16}" height="3" fill="{deep}"/>')
+    # низкая застройка
+    for x, w, h in [(0, 60, 45), (150, 60, 55), (400, 60, 40), (600, 50, 50), (800, 60, 42)]:
+        o.append(f'<rect x="{x}" y="{base-h}" width="{w}" height="{h}"/>')
+    # Калта-Минор
+    o.append(f'<path d="M35,{base} L48,{base-150} L132,{base-150} L145,{base} Z"/>')
+    o.append(f'<rect x="44" y="{base-160}" width="92" height="12"/>')
+    for k in range(1, 6):
+        y = base - 150*k/6
+        o.append(f'<rect x="{38+2*k:.1f}" y="{y-2:.1f}" width="{104-4*k:.1f}" height="3.5" fill="{deep}"/>')
+    # Регистан: портал, два купола, два минарета
+    dome(225, base-150, 80, 75); dome(375, base-150, 80, 75)
+    o.append(f'<rect x="195" y="{base-150}" width="210" height="150"/>')
+    minaret(205, 285, 22, 16); minaret(395, 285, 22, 16)
+    portal(300, 150, 250, 86, 185)
+    # Гур-Эмир: основание, барабан, рёбристый купол
+    o.append(f'<rect x="455" y="{base-95}" width="150" height="95"/>')
+    o.append(f'<rect x="490" y="{base-160}" width="80" height="70"/>')
+    dome(530, base-160, 118, 118)
+    # минарет Калян
+    o.append(f'<rect x="655" y="{base-80}" width="130" height="80"/>')
+    minaret(720, 360, 52, 36)
+    o.append('</g>')
+    return "\n".join(o)
+
+
+def build(corner=None, name="v3_ikat"):
     M = 75
     BAND_Y, BAND_H = 1215, 190
     FOOT_Y = BAND_Y + BAND_H
@@ -230,7 +328,7 @@ def build():
     b = [f'<defs>{defs}</defs>',
          f'<rect width="{W}" height="{H}" fill="url(#bg)"/>',
          f'<rect width="{W}" height="{BAND_Y}" fill="url(#kh)" mask="url(#fade)"/>',
-         rishtan_plate(905, 120, 330),
+         (suzani_big(905, 150, 290) if corner == "suzani" else ""),
          logo(M, 110, 500, "#ffffff", "#c9ccdc"),
          # слоган
          star8(M + 12, 520, 12, OCHRE),
@@ -248,6 +346,10 @@ def build():
         b.append(t(x, 1122, uz, 21, 700, "#ffffff"))
         b.append(t(x, 1150, ru, 19, 400, "#d3d5ee"))
         b.append(t(x, 1175, en, 19, 400, "#8e92c6"))
+    if corner == "skyline":
+        # силуэт ставим под блоком «объединяем», чтобы он был фоном
+        i0 = next(i for i, e in enumerate(b) if "Birlashtiramiz" in e)
+        b.insert(i0, skyline(BAND_Y))
     b.append(ikat_band(BAND_Y, BAND_H, "band1"))
     # низ
     b += [f'<rect y="{FOOT_Y}" width="{W}" height="{H-FOOT_Y}" fill="#ffffff"/>',
@@ -255,14 +357,14 @@ def build():
     rows = [PROJECTS[:2], PROJECTS[2:]]
     for r_i, row in enumerate(rows):
         y = FOOT_Y + 135 + r_i * 52
-        # ставим названия по отдельности, между ними — гранат
+        # названия по отдельности, между ними — звёздочка
         from PIL import ImageFont
         f = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 270)
         w1, w2 = (f.getlength(n) / 10 for n in row)
         gap = 56
         x0 = W/2 - (w1 + gap + w2) / 2
         b.append(t(x0, y, row[0], 27, 700, NAVY1))
-        b.append(pomegranate(x0 + w1 + gap/2, y - 8, 10))
+        b.append(star8(x0 + w1 + gap/2, y - 10, 9, RED))
         b.append(t(x0 + w1 + gap, y, row[1], 27, 700, NAVY1))
     qy = FOOT_Y + 270
     b += [f'<rect x="{M}" y="{FOOT_Y+225}" width="{W-2*M}" height="1.5" fill="#dcdeea"/>',
@@ -273,9 +375,11 @@ def build():
           t(388, qy + 182, f"@{TG}", 32, 600, NAVY1)]
     # узкая полоска иката по низу — рамка у пола
     b.append(ikat_band(H - 70, 70, "band2", cols=9, edge=4))
-    (OUT / "v3_ikat.svg").write_text(
+    (OUT / f"{name}.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">\n' + "\n".join(b) + "\n</svg>\n")
 
 
-build()
+build("suzani", "v3a_suzani")
+build("skyline", "v3b_skyline")
+build(None, "v3c_clean")
 print("ok v3")
