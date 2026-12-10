@@ -9,7 +9,7 @@ OUT = pathlib.Path(__file__).parent
 W, H = 850, 2000
 SANS = "Inter, 'Helvetica Neue', Arial, sans-serif"
 HANDLE = "hoteliers_uz"
-QR_URL = "https://instagram.com/hoteliers_uz"   # проверить, куда должен вести QR
+QR_URL = "https://www.hoteliers.uz"
 
 
 def logo(x, y, width, main, ribbon):
