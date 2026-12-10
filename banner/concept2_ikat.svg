@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850mm" height="2000mm" viewBox="0 0 850 2000"><defs></defs>
+<rect width="850" height="2000" fill="#f7f2e8"/>
+<rect x="700" width="150" height="2000" fill="#efe6d4"/>
+<path d="M775.0,0 L842,60 L775.0,120 L708,60 Z" fill="#c0472e"/>
+<path d="M775.0,30 L810,60 L775.0,90 L740,60 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="60" r="9" fill="#c0472e"/>
+<path d="M775.0,125 L842,185 L775.0,245 L708,185 Z" fill="#1b8c8a"/>
+<path d="M775.0,155 L810,185 L775.0,215 L740,185 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="185" r="9" fill="#1b8c8a"/>
+<path d="M775.0,250 L842,310 L775.0,370 L708,310 Z" fill="#1a2350"/>
+<path d="M775.0,280 L810,310 L775.0,340 L740,310 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="310" r="9" fill="#1a2350"/>
+<path d="M775.0,375 L842,435 L775.0,495 L708,435 Z" fill="#e2a93b"/>
+<path d="M775.0,405 L810,435 L775.0,465 L740,435 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="435" r="9" fill="#e2a93b"/>
+<path d="M775.0,500 L842,560 L775.0,620 L708,560 Z" fill="#c0472e"/>
+<path d="M775.0,530 L810,560 L775.0,590 L740,560 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="560" r="9" fill="#c0472e"/>
+<path d="M775.0,625 L842,685 L775.0,745 L708,685 Z" fill="#1b8c8a"/>
+<path d="M775.0,655 L810,685 L775.0,715 L740,685 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="685" r="9" fill="#1b8c8a"/>
+<path d="M775.0,750 L842,810 L775.0,870 L708,810 Z" fill="#1a2350"/>
+<path d="M775.0,780 L810,810 L775.0,840 L740,810 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="810" r="9" fill="#1a2350"/>
+<path d="M775.0,875 L842,935 L775.0,995 L708,935 Z" fill="#e2a93b"/>
+<path d="M775.0,905 L810,935 L775.0,965 L740,935 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="935" r="9" fill="#e2a93b"/>
+<path d="M775.0,1000 L842,1060 L775.0,1120 L708,1060 Z" fill="#c0472e"/>
+<path d="M775.0,1030 L810,1060 L775.0,1090 L740,1060 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="1060" r="9" fill="#c0472e"/>
+<path d="M775.0,1125 L842,1185 L775.0,1245 L708,1185 Z" fill="#1b8c8a"/>
+<path d="M775.0,1155 L810,1185 L775.0,1215 L740,1185 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="1185" r="9" fill="#1b8c8a"/>
+<path d="M775.0,1250 L842,1310 L775.0,1370 L708,1310 Z" fill="#1a2350"/>
+<path d="M775.0,1280 L810,1310 L775.0,1340 L740,1310 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="1310" r="9" fill="#1a2350"/>
+<path d="M775.0,1375 L842,1435 L775.0,1495 L708,1435 Z" fill="#e2a93b"/>
+<path d="M775.0,1405 L810,1435 L775.0,1465 L740,1435 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="1435" r="9" fill="#e2a93b"/>
+<path d="M775.0,1500 L842,1560 L775.0,1620 L708,1560 Z" fill="#c0472e"/>
+<path d="M775.0,1530 L810,1560 L775.0,1590 L740,1560 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="1560" r="9" fill="#c0472e"/>
+<path d="M775.0,1625 L842,1685 L775.0,1745 L708,1685 Z" fill="#1b8c8a"/>
+<path d="M775.0,1655 L810,1685 L775.0,1715 L740,1685 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="1685" r="9" fill="#1b8c8a"/>
+<path d="M775.0,1750 L842,1810 L775.0,1870 L708,1810 Z" fill="#1a2350"/>
+<path d="M775.0,1780 L810,1810 L775.0,1840 L740,1810 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="1810" r="9" fill="#1a2350"/>
+<path d="M775.0,1875 L842,1935 L775.0,1995 L708,1935 Z" fill="#e2a93b"/>
+<path d="M775.0,1905 L810,1935 L775.0,1965 L740,1935 Z" fill="#f7f2e8"/>
+<circle cx="775.0" cy="1935" r="9" fill="#e2a93b"/>
+<g transform="translate(70,130) scale(1.15)">
+<text x="0" y="150" font-family="Caladea, 'Times New Roman', FreeSerif, serif" font-size="190" font-weight="700" fill="#1a2350">A</text>
+<text x="150" y="190" font-family="Caladea, 'Times New Roman', FreeSerif, serif" font-size="190" font-weight="700" fill="#1a2350">H</text>
+<path d="M-10,150 C60,95 140,140 210,105 C255,82 290,60 320,40 C300,85 260,118 210,135 C140,160 70,135 -10,150 Z" fill="#c0472e"/>
+<polygon points="80.0,117.0 82.7,124.3 90.5,124.6 84.4,129.4 86.5,136.9 80.0,132.6 73.5,136.9 75.6,129.4 69.5,124.6 77.3,124.3" fill="#1a2350"/>
+<polygon points="115.0,119.0 117.7,126.3 125.5,126.6 119.4,131.4 121.5,138.9 115.0,134.6 108.5,138.9 110.6,131.4 104.5,126.6 112.3,126.3" fill="#1a2350"/>
+<polygon points="150.0,114.0 152.7,121.3 160.5,121.6 154.4,126.4 156.5,133.9 150.0,129.6 143.5,133.9 145.6,126.4 139.5,121.6 147.3,121.3" fill="#1a2350"/>
+<polygon points="185.0,106.0 187.7,113.3 195.5,113.6 189.4,118.4 191.5,125.9 185.0,121.6 178.5,125.9 180.6,118.4 174.5,113.6 182.3,113.3" fill="#1a2350"/>
+<polygon points="218.0,93.0 220.7,100.3 228.5,100.6 222.4,105.4 224.5,112.9 218.0,108.6 211.5,112.9 213.6,105.4 207.5,100.6 215.3,100.3" fill="#1a2350"/>
+<text x="2" y="225" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" fill="#1a2350">Association of</text>
+<text x="2" y="252" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" fill="#1a2350">Hoteliers of Uzbekistan</text>
+</g>
+<text x="70" y="620" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="6" fill="#c0472e">HOTEL INDUSTRY HUB</text>
+<text x="70" y="720" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="0" fill="#1a2350">O‘zbekiston</text>
+<text x="70" y="794" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="0" fill="#1a2350">hududidagi</text>
+<text x="70" y="868" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="0" fill="#1a2350">mehmonxona</text>
+<text x="70" y="942" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="0" fill="#1a2350">faoliyati haqida</text>
+<text x="70" y="1016" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="0" fill="#1a2350">to‘liq ma’lumot</text>
+<rect x="70" y="1100" width="120" height="6" fill="#1b8c8a"/>
+<text x="70" y="1190" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="600" letter-spacing="0" fill="#1a2350">Всё об отельном</text>
+<text x="70" y="1248" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="600" letter-spacing="0" fill="#1a2350">бизнесе в Узбекистане</text>
+<text x="70" y="1340" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="400" letter-spacing="0" fill="#6b6f86">All about hotel business</text>
+<text x="70" y="1384" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="400" letter-spacing="0" fill="#6b6f86">in Uzbekistan</text>
+<g opacity=".9"><path d="M70,1620 L70,1524.4 Q70,1471.6 130.0,1450 Q190,1471.6 190,1524.4 L190,1620" fill="none" stroke="#1b8c8a" stroke-width="3"/><path d="M220,1620 L220,1506.8 Q220,1445.2 290.0,1420 Q360,1445.2 360,1506.8 L360,1620" fill="none" stroke="#c0472e" stroke-width="3"/><path d="M390,1620 L390,1524.4 Q390,1471.6 450.0,1450 Q510,1471.6 510,1524.4 L510,1620" fill="none" stroke="#1b8c8a" stroke-width="3"/></g>
+<line x1="70" y1="1680" x2="660" y2="1680" stroke="#ddd3bf" stroke-width="2"/>
+<rect x="70" y="1720" width="170" height="170" rx="10" fill="#ffffff"/>
+<rect x="70" y="1720" width="170" height="170" rx="10" fill="none" stroke="#6b6f86" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="155" y="1812" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="600" fill="#6b6f86">QR</text>
+<text x="280" y="1780" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#6b6f86">Наведите камеру · Skanerlang</text>
+<text x="280" y="1840" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="700" fill="#1a2350">@hoteliers_uz</text>
+<circle cx="300" cy="1880" r="22" fill="none" stroke="#1a2350" stroke-width="2.5"/>
+<text x="300" y="1888" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#1a2350">f</text>
+<circle cx="362" cy="1880" r="22" fill="none" stroke="#1a2350" stroke-width="2.5"/>
+<text x="362" y="1888" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#1a2350">ig</text>
+<circle cx="424" cy="1880" r="22" fill="none" stroke="#1a2350" stroke-width="2.5"/>
+<text x="424" y="1888" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#1a2350">tg</text>
+</svg>
