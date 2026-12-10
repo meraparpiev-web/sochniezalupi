@@ -7,9 +7,9 @@
 <polygon points="87.0,508.0 89.5,513.9 95.5,511.5 93.1,517.5 99.0,520.0 93.1,522.5 95.5,528.5 89.5,526.1 87.0,532.0 84.5,526.1 78.5,528.5 80.9,522.5 75.0,520.0 80.9,517.5 78.5,511.5 84.5,513.9" fill="#e0a52b"/>
 <rect x="111" y="519" width="664" height="2" fill="#e0a52b" opacity=".6"/>
 <text x="75" y="640" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-1" fill="#ffffff" >Birgalikda —</text>
-<text x="75" y="745" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-1" fill="#e0a52b" >samaraliroq</text>
-<text x="75" y="825" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="600" letter-spacing="0" fill="#e3e4f6" >Вместе — эффективнее</text>
-<text x="75" y="880" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="400" letter-spacing="0" fill="#a7abd6" font-style="italic">Together we achieve more</text>
+<text x="75" y="745" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-1" fill="#ffffff" >samaraliroq</text>
+<text x="75" y="825" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="600" letter-spacing="0" fill="#ffffff" >Вместе — эффективнее</text>
+<text x="75" y="880" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="400" letter-spacing="0" fill="#ffffff" font-style="italic">Together we achieve more</text>
 <g fill="#35378a">
 <rect x="0" y="1170" width="60" height="45"/>
 <rect x="150" y="1160" width="60" height="55"/>
@@ -82,7 +82,7 @@
 <rect x="698.0" y="1033.0" width="44.0" height="4" fill="#2a2c6d"/>
 <rect x="700.0" y="943.0" width="40.0" height="4" fill="#2a2c6d"/>
 </g>
-<text x="75" y="975" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="2.5" fill="#8e92c6" >Birlashtiramiz · Объединяем · We unite</text>
+<text x="75" y="975" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="2.5" fill="#ffffff" >Birlashtiramiz · Объединяем · We unite</text>
 <g filter="url(#handmade)">
 <circle cx="119.0" cy="1040" r="44" fill="#f3ead6"/>
 <circle cx="119.0" cy="1040" r="44" fill="url(#linen)" opacity=".5"/>
@@ -124,8 +124,8 @@
 <circle cx="119.0" cy="1040" r="4.8" fill="#23245c"/>
 </g>
 <text x="75.0" y="1122" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="0" fill="#ffffff" >Mehmonxonalar</text>
-<text x="75.0" y="1150" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#d3d5ee" >Отели и гостиницы</text>
-<text x="75.0" y="1175" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#8e92c6" >Hotels</text>
+<text x="75.0" y="1150" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#ffffff" >Отели и гостиницы</text>
+<text x="75.0" y="1175" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#ffffff" >Hotels</text>
 <g filter="url(#handmade)">
 <circle cx="352.33333333333337" cy="1040" r="44" fill="#f3ead6"/>
 <circle cx="352.33333333333337" cy="1040" r="44" fill="url(#linen)" opacity=".5"/>
@@ -159,8 +159,8 @@
 <circle cx="352.33333333333337" cy="1040" r="4.8" fill="#23245c"/>
 </g>
 <text x="308.33333333333337" y="1122" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="0" fill="#ffffff" >Yetkazib beruvchilar</text>
-<text x="308.33333333333337" y="1150" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#d3d5ee" >Поставщики HoReCa</text>
-<text x="308.33333333333337" y="1175" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#8e92c6" >Suppliers</text>
+<text x="308.33333333333337" y="1150" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#ffffff" >Поставщики HoReCa</text>
+<text x="308.33333333333337" y="1175" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#ffffff" >Suppliers</text>
 <g filter="url(#handmade)">
 <circle cx="585.6666666666667" cy="1040" r="44" fill="#f3ead6"/>
 <circle cx="585.6666666666667" cy="1040" r="44" fill="url(#linen)" opacity=".5"/>
@@ -210,8 +210,8 @@
 <circle cx="585.6666666666667" cy="1040" r="4.8" fill="#b3262f"/>
 </g>
 <text x="541.6666666666667" y="1122" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="0" fill="#ffffff" >Ta’lim muassasalari</text>
-<text x="541.6666666666667" y="1150" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#d3d5ee" >Учебные заведения</text>
-<text x="541.6666666666667" y="1175" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#8e92c6" >Education</text>
+<text x="541.6666666666667" y="1150" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#ffffff" >Учебные заведения</text>
+<text x="541.6666666666667" y="1175" text-anchor="start" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0" fill="#ffffff" >Education</text>
 <clipPath id="band1"><rect y="1215" width="850" height="190"/></clipPath>
 <g clip-path="url(#band1)">
 <rect x="0" y="1215" width="850" height="190" fill="#f3ead6"/>

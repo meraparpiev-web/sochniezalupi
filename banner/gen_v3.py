@@ -334,18 +334,18 @@ def build(corner=None, name="v3_ikat"):
          star8(M + 12, 520, 12, OCHRE),
          f'<rect x="{M+36}" y="519" width="{W-2*M-36}" height="2" fill="{OCHRE}" opacity=".6"/>',
          t(M, 640, SLOGAN_UZ[0], 96, 800, "#ffffff", ls=-1),
-         t(M, 745, SLOGAN_UZ[1], 96, 800, OCHRE, ls=-1),
-         t(M, 825, SLOGAN_RU, 46, 600, "#e3e4f6"),
-         t(M, 880, SLOGAN_EN, 38, 400, "#a7abd6", style='font-style="italic"'),
+         t(M, 745, SLOGAN_UZ[1], 96, 800, "#ffffff", ls=-1),
+         t(M, 825, SLOGAN_RU, 46, 600, "#ffffff"),
+         t(M, 880, SLOGAN_EN, 38, 400, "#ffffff", style='font-style="italic"'),
          # кого объединяет ассоциация
-         t(M, 975, "Birlashtiramiz · Объединяем · We unite", 22, 600, "#8e92c6", ls=2.5)]
+         t(M, 975, "Birlashtiramiz · Объединяем · We unite", 22, 600, "#ffffff", ls=2.5)]
     colw = (W - 2*M) / 3
     for i, (kind, uz, ru, en) in enumerate(UNITES):
         x = M + i*colw
         b.append(suzani(kind, x + 44, 1040, 44))
         b.append(t(x, 1122, uz, 21, 700, "#ffffff"))
-        b.append(t(x, 1150, ru, 19, 400, "#d3d5ee"))
-        b.append(t(x, 1175, en, 19, 400, "#8e92c6"))
+        b.append(t(x, 1150, ru, 19, 400, "#ffffff"))
+        b.append(t(x, 1175, en, 19, 400, "#ffffff"))
     if corner == "skyline":
         # силуэт ставим под блоком «объединяем», чтобы он был фоном
         i0 = next(i for i, e in enumerate(b) if "Birlashtiramiz" in e)
