@@ -46,6 +46,39 @@ def khatam_pattern(pid, s, fill, stroke):
             f'<circle cx="{c}" cy="{c}" r="{s*0.09:.2f}" fill="none" stroke="{stroke}" stroke-width="1.2"/></pattern>')
 
 
+GOLD = "#e2bf74"
+
+
+def gold_girih(pid, s, col=GOLD, sw=0.9):
+    """Тонкая золотая сетка хатамов: звёзды связаны линиями, в узлах — ромбики, в центре — розетка."""
+    c = s / 2; r = s * 0.34
+    P = lambda ang, rad: (c + rad*math.cos(math.radians(ang)), c + rad*math.sin(math.radians(ang)))
+    sq = lambda a0: " ".join(f"{x:.2f},{y:.2f}" for x, y in (P(a0 + 90*i, r) for i in range(4)))
+    o = [f'<pattern id="{pid}" width="{s}" height="{s}" patternUnits="userSpaceOnUse">',
+         f'<g fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round">',
+         f'<polygon points="{sq(0)}"/><polygon points="{sq(45)}"/>']
+    # внутренний восьмиугольник и розетка
+    oct_ = " ".join(f"{x:.2f},{y:.2f}" for x, y in (P(22.5 + 45*i, r*0.62) for i in range(8)))
+    o.append(f'<polygon points="{oct_}"/>')
+    o.append(f'<circle cx="{c}" cy="{c}" r="{s*0.07:.2f}"/>')
+    for i in range(8):
+        x1, y1 = P(45*i, s*0.07); x2, y2 = P(45*i, r*0.55)
+        o.append(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}"/>')
+    # связки к соседним звёздам: от концов звезды к краям и углам клетки
+    for ang, (ex, ey) in [(0, (s, c)), (90, (c, s)), (180, (0, c)), (270, (c, 0))]:
+        x1, y1 = P(ang, r)
+        o.append(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{ex}" y2="{ey}"/>')
+    for ang, (ex, ey) in [(45, (s, s)), (135, (0, s)), (225, (0, 0)), (315, (s, 0))]:
+        x1, y1 = P(ang, r)
+        o.append(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{ex}" y2="{ey}"/>')
+    # ромбики в узлах сетки
+    d = s * 0.09
+    for (ex, ey) in [(0, 0), (s, 0), (0, s), (s, s), (c, 0), (c, s), (0, c), (s, c)]:
+        o.append(f'<polygon points="{ex},{ey-d:.2f} {ex+d:.2f},{ey} {ex},{ey+d:.2f} {ex-d:.2f},{ey}"/>')
+    o.append('</g></pattern>')
+    return "".join(o)
+
+
 def stepped_diamond(cx, cy, w, h, steps):
     """Ромб со ступенчатыми краями — так выглядит рисунок иката, связанный пучками нитей."""
     right = []
@@ -301,9 +334,9 @@ def build(corner=None, name="v3_ikat"):
     BAND_Y, BAND_H = 1215, 190
     FOOT_Y = BAND_Y + BAND_H
     defs = (f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{NAVY1}"/><stop offset="1" stop-color="{NAVY2}"/></linearGradient>'
-            + khatam_pattern("kh", 106, "#30327a", "#383a86")
+            + gold_girih("kh", 120)
             + '<linearGradient id="fadeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/>'
-              '<stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>'
+              '<stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>'
             f'<mask id="fade"><rect width="{W}" height="{BAND_Y}" fill="url(#fadeg)"/></mask>'
             '<filter id="bleed" x="-5%" y="-10%" width="110%" height="120%">'
             '<feTurbulence type="fractalNoise" baseFrequency="0.22 0.012" numOctaves="2" seed="7" result="n"/>'
@@ -327,7 +360,7 @@ def build(corner=None, name="v3_ikat"):
             '<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>')
     b = [f'<defs>{defs}</defs>',
          f'<rect width="{W}" height="{H}" fill="url(#bg)"/>',
-         f'<rect width="{W}" height="{BAND_Y}" fill="url(#kh)" mask="url(#fade)"/>',
+         f'<rect width="{W}" height="{BAND_Y}" fill="url(#kh)" mask="url(#fade)" opacity=".8"/>',
          (suzani_big(905, 150, 290) if corner == "suzani" else ""),
          logo(M, 110, 500, "#ffffff", "#c9ccdc"),
          # слоган
