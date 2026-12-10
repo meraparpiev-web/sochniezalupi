@@ -23,19 +23,13 @@ def star(cx, cy, r, fill):
     return f'<polygon points="{" ".join(pts)}" fill="{fill}"/>'
 
 
-def logo(x, y, s, letters, swoosh, sub):
-    """Знак AH: буквы, волна со звёздами. Перерисовка по фото: перед печатью
-    заменить на оригинальный вектор логотипа."""
-    g = [f'<g transform="translate({x},{y}) scale({s})">']
-    g.append(f'<text x="0" y="150" font-family="{SERIF}" font-size="190" font-weight="700" fill="{letters}">A</text>')
-    g.append(f'<text x="150" y="190" font-family="{SERIF}" font-size="190" font-weight="700" fill="{letters}">H</text>')
-    g.append(f'<path d="M-10,150 C60,95 140,140 210,105 C255,82 290,60 320,40 C300,85 260,118 210,135 C140,160 70,135 -10,150 Z" fill="{swoosh}"/>')
-    for i, (sx, sy) in enumerate([(80, 128), (115, 130), (150, 125), (185, 117), (218, 104)]):
-        g.append(star(sx, sy, 11, letters if swoosh != letters else "#fff"))
-    g.append(f'<text x="2" y="225" font-family="{SANS}" font-size="22" font-weight="600" fill="{sub}">Association of</text>')
-    g.append(f'<text x="2" y="252" font-family="{SANS}" font-size="22" font-weight="600" fill="{sub}">Hoteliers of Uzbekistan</text>')
-    g.append('</g>')
-    return "\n".join(g)
+def logo(x, y, width, main="#353863", ribbon="#e6e7e8"):
+    """Оригинальный логотип AH (векторизован из logo_original.png).
+    main — буквы, звёзды, контур ленты и подпись; ribbon — заливка ленты."""
+    import logo_paths as L
+    s = width / L.W
+    return (f'<g transform="translate({x},{y}) scale({s:.4f})" fill-rule="evenodd">'
+            f'<path d="{L.RIBBON}" fill="{ribbon}"/><path d="{L.NAVY}" fill="{main}"/></g>')
 
 
 def girih_pattern(pid, stroke, size=120, sw=2):
@@ -90,7 +84,7 @@ NAVY, GOLD, CREAM = "#141c4a", "#d8b46a", "#f4ecd8"
 b = [f'<rect width="{W}" height="{H}" fill="{NAVY}"/>',
      f'<rect width="{W}" height="520" fill="url(#g1)" opacity=".55"/>',
      f'<rect y="440" width="{W}" height="120" fill="url(#fade1)"/>',
-     logo(250, 150, 1.25, CREAM, GOLD, GOLD),
+     logo(165, 110, 520, CREAM, GOLD),
      f'<rect x="70" y="640" width="90" height="6" fill="{GOLD}"/>',
      lines(70, 730, UZ, 50, 800, CREAM, 64),
      lines(70, 960, RU, 50, 800, GOLD, 64),
@@ -127,7 +121,7 @@ def ikat_band(x, w):
 b = [f'<rect width="{W}" height="{H}" fill="{IV}"/>',
      f'<rect x="{W-150}" width="150" height="{H}" fill="#efe6d4"/>',
      ikat_band(W - 150, 150),
-     logo(70, 130, 1.15, INK, TERR, INK),
+     logo(70, 110, 520),
      f'<text x="70" y="620" font-family="{SANS}" font-size="28" font-weight="600" letter-spacing="6" fill="{TERR}">HOTEL INDUSTRY HUB</text>',
      lines(70, 720, ["O‘zbekiston", "hududidagi", "mehmonxona", "faoliyati haqida", "to‘liq ma’lumot"], 62, 800, INK, 74),
      f'<rect x="70" y="1100" width="120" height="6" fill="{TURQ}"/>',
@@ -144,7 +138,7 @@ b = [f'<rect width="{W}" height="{H}" fill="url(#lg3)"/>',
      # большая арка-окно, в которой лежит весь текст
      f'<path d="M60,1960 L60,560 Q60,170 425,90 Q790,170 790,560 L790,1960 Z" fill="{T2}" opacity=".93"/>',
      f'<path d="M85,1960 L85,565 Q85,200 425,118 Q765,200 765,565 L765,1960" fill="none" stroke="{G3}" stroke-width="3"/>',
-     logo(265, 260, 1.15, WH, G3, G3),
+     logo(205, 220, 440, WH, G3),
      star(425, 650, 16, G3),
      lines(425, 760, UZ, 46, 800, WH, 60, "middle"),
      f'<line x1="345" y1="920" x2="505" y2="920" stroke="{G3}" stroke-width="3"/>',
