@@ -133,6 +133,71 @@ def t(x, y, s, size, weight, fill, anchor="start", ls=0, style=""):
             f'font-weight="{weight}" letter-spacing="{ls}" fill="{fill}" {style}>{s}</text>')
 
 
+COBALT, ISHKOR, BROWN, GLAZE = "#1c3f94", "#1f9fb3", "#8b5a2b", "#f6f2e7"
+
+
+def drop(cx, cy, r_in, r_out, w, angle, fill, stroke=None, sw=0):
+    """Капля/миндалина: скруглённое основание на r_in, острый кончик на r_out."""
+    mid = (r_in + r_out) / 2
+    d = (f"M{cx},{cy-r_in:.1f} C{cx+w:.1f},{cy-r_in:.1f} {cx+w*0.6:.1f},{cy-mid:.1f} {cx},{cy-r_out:.1f} "
+         f"C{cx-w*0.6:.1f},{cy-mid:.1f} {cx-w:.1f},{cy-r_in:.1f} {cx},{cy-r_in:.1f} Z")
+    st = f' stroke="{stroke}" stroke-width="{sw:.2f}" stroke-linejoin="round"' if stroke else ""
+    return f'<path d="{d}" transform="rotate({angle:.2f} {cx} {cy})" fill="{fill}"{st}/>'
+
+
+def rishtan_plate(cx, cy, R):
+    """Риштанский ляган: белая глазурь, кобальт и бирюзовый «ишкор», миндалины «бодом» по ободу."""
+    o = [f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="{COBALT}" filter="url(#plateShadow)"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{R*0.985:.1f}" fill="url(#glaze)"/>',
+         '<g filter="url(#brush)">',
+         # обод: кобальтовая кайма и бирюзовый пояс с миндалинами
+         f'<circle cx="{cx}" cy="{cy}" r="{R*0.97:.1f}" fill="none" stroke="{COBALT}" stroke-width="{R*0.05:.1f}"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{R*0.875:.1f}" fill="none" stroke="{ISHKOR}" stroke-width="{R*0.13:.1f}"/>']
+    for i in range(32):
+        o.append(drop(cx, cy, R*0.82, R*0.93, R*0.032, i*360/32, GLAZE, COBALT, R*0.008))
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R*0.80:.1f}" fill="none" stroke="{COBALT}" stroke-width="{R*0.014:.1f}"/>')
+    # поле: большие лепестки-арки
+    for i in range(12):
+        a = i * 30
+        o.append(drop(cx, cy, R*0.47, R*0.78, R*0.13, a, COBALT))
+        o.append(drop(cx, cy, R*0.51, R*0.70, R*0.075, a, ISHKOR))
+        o.append(drop(cx, cy, R*0.55, R*0.63, R*0.03, a, GLAZE))
+        for k, (dr, da) in enumerate([(0.72, 0), (0.66, -4), (0.66, 4)]):
+            import math as _m
+            b_ = _m.radians(a + 15 - 90 + da)
+            o.append(f'<circle cx="{cx + R*dr*_m.cos(b_):.1f}" cy="{cy + R*dr*_m.sin(b_):.1f}" r="{R*0.014:.1f}" fill="{COBALT}"/>')
+    # коричневое кольцо и центральная розетка
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R*0.45:.1f}" fill="none" stroke="{BROWN}" stroke-width="{R*0.018:.1f}"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R*0.42:.1f}" fill="none" stroke="{COBALT}" stroke-width="{R*0.008:.1f}" stroke-dasharray="{R*0.02:.1f} {R*0.016:.1f}"/>')
+    for i in range(8):
+        o.append(drop(cx, cy, R*0.10, R*0.38, R*0.09, i*45 + 22.5, ISHKOR, COBALT, R*0.012))
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R*0.11:.1f}" fill="{COBALT}"/>')
+    o.append(f'<circle cx="{cx}" cy="{cy}" r="{R*0.04:.1f}" fill="{GLAZE}"/>')
+    o.append('</g>')
+    # блик глазури
+    o.append(f'<ellipse cx="{cx-R*0.38:.1f}" cy="{cy+R*0.30:.1f}" rx="{R*0.30:.1f}" ry="{R*0.12:.1f}" '
+             f'transform="rotate(-35 {cx-R*0.38:.1f} {cy+R*0.30:.1f})" fill="url(#gloss)"/>')
+    return "\n".join(o)
+
+
+def pomegranate(cx, cy, r):
+    """Гранат — символ достатка и гостеприимства: круглый плод с зубчатой короной."""
+    dark = "#7d1820"
+    top = cy - r * 0.86
+    crown = (f"M{cx-r*0.32:.1f},{top:.1f} L{cx-r*0.46:.1f},{top-r*0.52:.1f} L{cx-r*0.2:.1f},{top-r*0.28:.1f} "
+             f"L{cx:.1f},{top-r*0.6:.1f} L{cx+r*0.2:.1f},{top-r*0.28:.1f} L{cx+r*0.46:.1f},{top-r*0.52:.1f} "
+             f"L{cx+r*0.32:.1f},{top:.1f} Z")
+    return (f'<g filter="url(#handmade)">'
+            f'<path d="{crown}" fill="{dark}"/>'
+            f'<path d="M{cx},{cy-r:.1f} C{cx+r*0.62:.1f},{cy-r:.1f} {cx+r:.1f},{cy-r*0.5:.1f} {cx+r:.1f},{cy+r*0.05:.1f} '
+            f'C{cx+r:.1f},{cy+r*0.62:.1f} {cx+r*0.55:.1f},{cy+r:.1f} {cx},{cy+r:.1f} '
+            f'C{cx-r*0.55:.1f},{cy+r:.1f} {cx-r:.1f},{cy+r*0.62:.1f} {cx-r:.1f},{cy+r*0.05:.1f} '
+            f'C{cx-r:.1f},{cy-r*0.5:.1f} {cx-r*0.62:.1f},{cy-r:.1f} {cx},{cy-r:.1f} Z" fill="{RED}"/>'
+            f'<path d="M{cx+r*0.15:.1f},{cy+r*0.95:.1f} A{r:.1f},{r:.1f} 0 0 0 {cx+r*0.95:.1f},{cy+r*0.1:.1f}" fill="none" stroke="{dark}" stroke-width="{r*0.22:.1f}" opacity=".5"/>'
+            f'<ellipse cx="{cx-r*0.38:.1f}" cy="{cy-r*0.28:.1f}" rx="{r*0.2:.1f}" ry="{r*0.12:.1f}" '
+            f'transform="rotate(-40 {cx-r*0.38:.1f} {cy-r*0.28:.1f})" fill="#fff" opacity=".45"/></g>')
+
+
 def build():
     M = 75
     BAND_Y, BAND_H = 1215, 190
@@ -155,10 +220,17 @@ def build():
             # неровность ручной работы
             '<filter id="handmade" x="-10%" y="-10%" width="120%" height="120%">'
             '<feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="11" result="n"/>'
-            '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>')
+            '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>'
+            f'<radialGradient id="glaze" cx=".42" cy=".62" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="{GLAZE}"/><stop offset="1" stop-color="#e4e2da"/></radialGradient>'
+            '<radialGradient id="gloss"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+            '<filter id="plateShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="-8" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".45"/></filter>'
+            '<filter id="brush" x="-5%" y="-5%" width="110%" height="110%">'
+            '<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>'
+            '<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>')
     b = [f'<defs>{defs}</defs>',
          f'<rect width="{W}" height="{H}" fill="url(#bg)"/>',
          f'<rect width="{W}" height="{BAND_Y}" fill="url(#kh)" mask="url(#fade)"/>',
+         rishtan_plate(905, 120, 330),
          logo(M, 110, 500, "#ffffff", "#c9ccdc"),
          # слоган
          star8(M + 12, 520, 12, OCHRE),
@@ -183,8 +255,15 @@ def build():
     rows = [PROJECTS[:2], PROJECTS[2:]]
     for r_i, row in enumerate(rows):
         y = FOOT_Y + 135 + r_i * 52
-        sep = f'</tspan><tspan fill="{RED}" dx="16">✦</tspan><tspan dx="16">'
-        b.append(t(W/2, y, '<tspan>' + sep.join(row) + '</tspan>', 27, 700, NAVY1, 'middle'))
+        # ставим названия по отдельности, между ними — гранат
+        from PIL import ImageFont
+        f = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 270)
+        w1, w2 = (f.getlength(n) / 10 for n in row)
+        gap = 56
+        x0 = W/2 - (w1 + gap + w2) / 2
+        b.append(t(x0, y, row[0], 27, 700, NAVY1))
+        b.append(pomegranate(x0 + w1 + gap/2, y - 8, 10))
+        b.append(t(x0 + w1 + gap, y, row[1], 27, 700, NAVY1))
     qy = FOOT_Y + 270
     b += [f'<rect x="{M}" y="{FOOT_Y+225}" width="{W-2*M}" height="1.5" fill="#dcdeea"/>',
           qr(M + 14, qy, 200, NAVY1, "#ffffff"),
