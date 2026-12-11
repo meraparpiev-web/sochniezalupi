@@ -412,7 +412,8 @@ def build(corner=None, name="v3_ikat"):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">\n' + "\n".join(b) + "\n</svg>\n")
 
 
-build("suzani", "v3a_suzani")
-build("skyline", "v3b_skyline")
-build(None, "v3c_clean")
-print("ok v3")
+if __name__ == "__main__":
+    build("suzani", "v3a_suzani")
+    build("skyline", "v3b_skyline")
+    build(None, "v3c_clean")
+    print("ok v3")
